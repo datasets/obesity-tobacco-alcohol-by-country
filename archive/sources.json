@@ -1,0 +1,65 @@
+[
+  {
+    "url": "https://ghoapi.azureedge.net/api/NCD_BMI_30A?$filter=TimeDim ge 1990 and TimeDim le 2024&$select=IndicatorCode,SpatialDimType,SpatialDim,ParentLocationCode,TimeDim,Dim1,NumericValue,Low,High,Date",
+    "file": "NCD_BMI_30A.json.gz",
+    "retrieved": "2026-12-04",
+    "bytes": 562238,
+    "sha256": "b7e17a9a6bf47d8eaca19fbd5d0d87fa34ec4147bff59aa071fbb215df085029"
+  },
+  {
+    "url": "https://ghoapi.azureedge.net/api/M_Est_tob_curr_std?$filter=TimeDim ge 1990 and TimeDim le 2024&$select=IndicatorCode,SpatialDimType,SpatialDim,ParentLocationCode,TimeDim,Dim1,NumericValue,Low,High,Date",
+    "file": "M_Est_tob_curr_std.json.gz",
+    "retrieved": "2026-12-04",
+    "bytes": 64346,
+    "sha256": "1366b62f42e9521e038e52e4138c238f9671310282761761c2d93cbd2c70af44"
+  },
+  {
+    "url": "https://ghoapi.azureedge.net/api/SA_0000001688?$filter=TimeDim ge 1990 and TimeDim le 2024&$select=IndicatorCode,SpatialDimType,SpatialDim,ParentLocationCode,TimeDim,Dim1,NumericValue,Low,High,Date",
+    "file": "SA_0000001688.json.gz",
+    "retrieved": "2026-12-04",
+    "bytes": 170466,
+    "sha256": "28340ceb013c252a55d42d2da23d5da7132a10c42e3aa817fec31e4a5f587944"
+  },
+  {
+    "url": "https://ghoapi.azureedge.net/api/DIMENSION/COUNTRY/DimensionValues",
+    "file": "dimension-COUNTRY.json.gz",
+    "retrieved": "2026-12-04",
+    "bytes": 3108,
+    "sha256": "9122f48cd27277fbb4861c798a11755bfa702331f7f9694838f50c0e32af22de"
+  },
+  {
+    "url": "https://ghoapi.azureedge.net/api/DIMENSION/REGION/DimensionValues",
+    "file": "dimension-REGION.json.gz",
+    "retrieved": "2026-12-04",
+    "bytes": 667,
+    "sha256": "5d8720ed6425183369dca1a1098d108d3fe7127169e40679eae0fb6156bc5dca"
+  },
+  {
+    "url": "https://ghoapi.azureedge.net/api/DIMENSION/WORLDBANKINCOMEGROUP/DimensionValues",
+    "file": "dimension-WORLDBANKINCOMEGROUP.json.gz",
+    "retrieved": "2026-12-04",
+    "bytes": 195,
+    "sha256": "59424d89de5c8e25d51c9c7814eb8461ef23f0c4b93c7233bc0a10b150503055"
+  },
+  {
+    "url": "https://ghoapi.azureedge.net/api/Indicator?$filter=IndicatorCode eq 'NCD_BMI_30A' or IndicatorCode eq 'M_Est_tob_curr_std' or IndicatorCode eq 'SA_0000001688'",
+    "file": "indicators.json.gz",
+    "retrieved": "2026-12-04",
+    "bytes": 298,
+    "sha256": "e282048f416eb8b8f4ed5ccd1625edc8d6e6dabc68df2e8956ab99a7154b4654"
+  },
+  {
+    "url": "https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions",
+    "file": "who-data-terms-and-conditions.html",
+    "retrieved": "2026-12-04",
+    "bytes": 187793,
+    "sha256": "872d6b7223a51255780b706dfddbc4872b652aa116990b45f5e70945d74a6629"
+  },
+  {
+    "url": "https://www.who.int/about/policies/publishing/copyright",
+    "file": "who-copyright-licensing.html",
+    "retrieved": "2026-12-04",
+    "bytes": 193029,
+    "sha256": "a7e70f232ed0a52a9b079efc42ae7bc80d7ecda54793eb25559bb14efe8301f8"
+  }
+]

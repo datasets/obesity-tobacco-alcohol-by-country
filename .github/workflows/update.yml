@@ -1,0 +1,47 @@
+# Re-fetches WHO's obesity, tobacco and alcohol series from the Global Health
+# Observatory OData API and rebuilds data/*.csv. WHO updates these about once a
+# year; this runs monthly (12th, UTC). When the data changed it pushes a review
+# branch and opens an issue instead of committing to main, because the README and
+# the views quote dated figures. The fetch fails loudly on any HTTP error or short
+# response, and the build fails, and nothing is pushed, if the shape changes, a
+# value is out of range or the latest year gets earlier.
+name: update
+on:
+  schedule:
+    - cron: "17 5 12 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch WHO GHO data
+        run: node scripts/fetch.mjs
+      - name: Build CSVs
+        run: node scripts/build.mjs
+      - name: If the data changed, push a review branch and open an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data/; then
+            echo "Data unchanged; nothing to do"
+            exit 0
+          fi
+          branch="refresh/$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add data/ archive/
+          git commit -m "Rebuild from new WHO GHO data"
+          git push origin "$branch"
+          git diff --stat HEAD~1 -- data/ > /tmp/stat.txt
+          gh issue create --title "New WHO GHO data on $branch" --body "The monthly refresh found changed WHO data and pushed it to \`$branch\`. Before merging: update README.md (intro, What stands out, Data counts, caveats), the datapackage.json description and view titles, descriptions and annotation labels, and the MIN_LAST and LAST_YEAR constants in scripts/build.mjs and scripts/fetch.mjs, and fact-check any changed headline number. Diff: $(cat /tmp/stat.txt)"
