@@ -78,7 +78,7 @@
           {
             "name": "obesity_pct_both",
             "type": "number",
-            "description": "Adults (18 and over) with a body mass index of 30 or more, both sexes, age-standardised, % (WHO GHO NCD_BMI_30A). Modelled estimate. Blank if WHO gives none.",
+            "description": "Adults (18 and over) with a body mass index of 30 or more, both sexes, age-standardised, % (WHO GHO NCD_BMI_30A). WHO estimate. Blank if WHO gives none.",
             "constraints": {
               "minimum": 0,
               "maximum": 100
@@ -105,7 +105,7 @@
           {
             "name": "tobacco_pct_both",
             "type": "number",
-            "description": "Adults using any tobacco product (smoked or smokeless) currently, both sexes, age-standardised, % (WHO GHO M_Est_tob_curr_std). Modelled estimate, published for 167 countries and for only some years (2000, 2005, 2007, 2010, 2015, 2020, 2022-2024).",
+            "description": "Adults using any tobacco product (smoked or smokeless) currently, both sexes, age-standardised, % (WHO GHO M_Est_tob_curr_std). WHO estimate, published for 167 countries and for only some years (2000, 2005, 2007, 2010, 2015, 2020, 2022-2024). For 63 countries WHO substitutes smoking prevalence for missing tobacco use; see tobacco_measure.",
             "constraints": {
               "minimum": 0,
               "maximum": 100
@@ -128,6 +128,22 @@
               "minimum": 0,
               "maximum": 100
             }
+          },
+          {
+            "name": "tobacco_measure",
+            "type": "string",
+            "constraints": {
+              "enum": [
+                "tobacco use",
+                "smoking (substituted by WHO)"
+              ]
+            },
+            "description": "What the tobacco_pct columns measure for this country: current use of any tobacco, or, for 63 countries without tobacco use estimates, WHO's substitute of current smoking prevalence (from WHO's own comment on each value). Blank when there is no tobacco value."
+          },
+          {
+            "name": "tobacco_projected",
+            "type": "boolean",
+            "description": "true when WHO's comment says the country's most recent national survey was earlier than the year and the value is a projection; false otherwise. Blank when there is no tobacco value."
           },
           {
             "name": "alcohol_litres_per_capita",
@@ -187,7 +203,7 @@
           {
             "name": "obesity_pct_both",
             "type": "number",
-            "description": "Adults (18 and over) with a body mass index of 30 or more, both sexes, age-standardised, % (WHO GHO NCD_BMI_30A). Modelled estimate. Blank if WHO gives none. Group figures are WHO's own; income-group rows exist only for obesity.",
+            "description": "Adults (18 and over) with a body mass index of 30 or more, both sexes, age-standardised, % (WHO GHO NCD_BMI_30A). WHO estimate. Blank if WHO gives none. Group figures are WHO's own; income-group rows exist only for obesity.",
             "constraints": {
               "minimum": 0,
               "maximum": 100
@@ -214,7 +230,7 @@
           {
             "name": "tobacco_pct_both",
             "type": "number",
-            "description": "Adults using any tobacco product (smoked or smokeless) currently, both sexes, age-standardised, % (WHO GHO M_Est_tob_curr_std). Modelled estimate, published for 167 countries and for only some years (2000, 2005, 2007, 2010, 2015, 2020, 2022-2024).",
+            "description": "Adults using any tobacco product (smoked or smokeless) currently, both sexes, age-standardised, % (WHO GHO M_Est_tob_curr_std). WHO estimate, published for 167 countries and for only some years (2000, 2005, 2007, 2010, 2015, 2020, 2022-2024). For 63 countries WHO substitutes smoking prevalence for missing tobacco use; see tobacco_measure.",
             "constraints": {
               "minimum": 0,
               "maximum": 100

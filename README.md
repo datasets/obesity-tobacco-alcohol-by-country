@@ -6,21 +6,22 @@ In 2024, about 16% of the world's adults were obese, up from about 7% in 1990; a
 - **Obesity is highest on Pacific islands.** In eight of them (American Samoa, Tonga, the Cook Islands, Naoero, Tokelau, Niue, Tuvalu and Samoa) more than 60% of adults are obese, against 41% in the United States and 9% in China. Countries above 30% went from 13 in 1990 to 66 in 2024.
 - **Women are obese more often than men** (18.4% against 13.8% worldwide in 2024, and in 159 of 199 countries).
 - **Tobacco use is falling.** The world rate went from 33.1% in 2000 to 19.5% in 2024. Men: 32.5%. Women: 6.6%.
-- **Alcohol has been flat to slightly down.** The world average was 4.7 litres of pure alcohol per adult in 2000, 5.9 at the 2013 peak and 4.9 in 2024.
+- **Alcohol peaked in 2013.** The world average was 4.7 litres of pure alcohol per adult in 2000, 5.9 in 2013 and 4.9 in 2024.
 
 ## Data
 
-- `data/risk-factors-by-country.csv`: one row per country and year, 1990-2024 (7,315 rows, 213 countries and territories). Columns: `iso3`, `country`, `who_region`, `year`, then `obesity_pct_both|men|women`, `tobacco_pct_both|men|women` and `alcohol_litres_per_capita`. Blank means WHO publishes no value: obesity covers 199 countries, tobacco 167 (only in 2000, 2005, 2007, 2010, 2015, 2020 and 2022-2024), alcohol 207 (from 2000).
+- `data/risk-factors-by-country.csv`: one row per country and year, 1990-2024 (7,315 rows, 213 countries and territories). Columns: `iso3`, `country`, `who_region`, `year`, then `obesity_pct_both|men|women`, `tobacco_pct_both|men|women`, `tobacco_measure`, `tobacco_projected` and `alcohol_litres_per_capita`. Blank means WHO publishes no value: obesity covers 199 countries, tobacco 167 (only in 2000, 2005, 2007, 2010, 2015, 2020 and 2022-2024), alcohol 207 (from 2000).
 - `data/risk-factors-aggregates.csv`: the same columns for the world, the six WHO regions and four World Bank income groups (385 rows). Income groups have obesity only.
 
-Definitions (WHO): obesity is the share of adults 18 and over with a body mass index of 30 or more, age-standardised. Tobacco use is the share of adults currently using any tobacco product, smoked or smokeless, age-standardised. Alcohol is recorded plus unrecorded consumption per person aged 15 and over, in litres of pure alcohol, as a three-year average. Values are WHO's, unrounded and unchanged.
+Definitions (WHO): obesity is the share of adults 18 and over with a body mass index of 30 or more, age-standardised. Tobacco use is the share of adults currently using any tobacco product, smoked or smokeless, age-standardised. Alcohol is recorded plus unrecorded consumption per person aged 15 and over, in litres of pure alcohol, as a three-year average. Values are WHO's, unrounded and unchanged. `tobacco_measure` and `tobacco_projected` come from WHO's own comment on each tobacco value (see Caveats).
 
 ## Caveats
 
-- **These are modelled estimates**, not counts. WHO publishes uncertainty intervals through its API; they are archived in `archive/` but not in the CSVs. Recent years, and countries without recent surveys, lean on the model (WHO flags tobacco values after a country's last survey as projections).
-- **Tobacco years are sparse and tobacco is missing for 46 countries.** Do not read a year-to-year change into years 2022-2024 beyond what the earlier trend implies.
+- **These are WHO estimates, not counts.** WHO publishes uncertainty intervals through its API; they are archived in `archive/` but not in the CSVs.
+- **For 63 of the 167 countries with tobacco data, the tobacco figure is smoking, not tobacco use.** WHO's comment on these values reads "Tobacco use estimates are not available. Tobacco smoking estimates are substituted for missing tobacco use estimates." `tobacco_measure` marks them. The world and region rows are WHO's own.
+- **Most recent tobacco values are projections.** In 2024, 162 of the 167 values carry WHO's note that the country's latest national survey was earlier and the value "is a projection" (`tobacco_projected`). Tobacco is also published only for some years and is missing for 46 countries, so read 2022-2024 as the trend continued, not as new surveys.
 - **Names are WHO's** (Naoero is Nauru; the United States of America).
-- **Years after 2024 are left out.** WHO also publishes tobacco values for 2025 and 2030; both are projections.
+- **Years after 2024 are left out.** The API also has tobacco values for 2025 and 2030.
 - **Not a measure of weight-loss drug use.** The data show how many adults are above BMI 30, not who is treated for it.
 
 ## Source and licence

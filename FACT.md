@@ -8,6 +8,7 @@ Claims (README lede, "What stands out", Data counts, Caveats; the three `views` 
 - Countries at 30% or more: 13 in 1990, 66 in 2024 (of 199).
 - World tobacco use 33.1% (2000) to 19.5% (2024); men 32.5%, women 6.6% (2024); men/women ratio 4.9 ("nearly five times").
 - World alcohol 4.71 litres (2000), peak 5.86 (2013, "5.9"), 4.86 (2024, "4.9").
+- Tobacco: 63 of 167 countries use WHO's smoking substitute (comment "Tobacco smoking estimates are substituted"); in 2024, 162 of 167 values are flagged "This is a projection" (WHO `Comments` field in the archive).
 - Counts: 7,315 country rows and 385 aggregate rows; 213 country codes; obesity 199, tobacco 167, alcohol 207 countries; tobacco years 2000, 2005, 2007, 2010, 2015, 2020, 2022-2024.
 - Licence: quotes in README and `archive/PROVENANCE.md` against `archive/who-data-terms.txt` and the live terms page.
 

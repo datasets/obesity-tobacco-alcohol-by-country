@@ -78,6 +78,14 @@ for (const [code, [measure, sexes, [lo, hi]]] of Object.entries(INDICATORS)) {
     const row = target.get(k);
     if (row[col] !== undefined) fail(`${code}: duplicate ${k} ${col}`);
     row[col] = r.NumericValue;
+    if (code === "M_Est_tob_curr_std" && r.SpatialDimType === "COUNTRY") {
+      // WHO's comment says where a value is a substitute (smoking prevalence in place of missing
+      // tobacco use) or a projection from an older survey. Same for all three sex rows.
+      const c = r.Comments || "";
+      const flags = [c.includes("Tobacco smoking estimates are substituted") ? "smoking (substituted by WHO)" : "tobacco use", c.includes("This is a projection") ? "true" : "false"];
+      if (row.tobacco_measure === undefined) [row.tobacco_measure, row.tobacco_projected] = flags;
+      else if (row.tobacco_measure !== flags[0] || row.tobacco_projected !== flags[1]) fail(`tobacco comments differ between sexes for ${k}`);
+    }
     n++;
     if (r.SpatialDimType === "COUNTRY") lastYear[key] = Math.max(lastYear[key] ?? 0, r.TimeDim);
   }
@@ -105,6 +113,7 @@ const world = aggRows.filter((r) => r.group_type === "global" && r.year === LAST
 if (world.length !== 1 || world[0].obesity_pct_both === undefined) fail(`no world row for ${LAST_YEAR}`);
 if (aggRows.filter((r) => r.group_type === "who-region").length < 6 * 30) fail("too few WHO region rows");
 
-writeFileSync(join(ROOT, "data/risk-factors-by-country.csv"), toCSV(["iso3", "country", "who_region", "year", ...COLS], countryRows));
+const COUNTRY_COLS = COLS.flatMap((c) => (c === "tobacco_pct_women" ? [c, "tobacco_measure", "tobacco_projected"] : [c]));
+writeFileSync(join(ROOT, "data/risk-factors-by-country.csv"), toCSV(["iso3", "country", "who_region", "year", ...COUNTRY_COLS], countryRows));
 writeFileSync(join(ROOT, "data/risk-factors-aggregates.csv"), toCSV(["group_type", "group_code", "group_name", "year", ...COLS], aggRows));
 console.log(`countries ${iso.size}; country rows ${countryRows.length}; aggregate rows ${aggRows.length}; values read`, stats, "last years", lastYear);

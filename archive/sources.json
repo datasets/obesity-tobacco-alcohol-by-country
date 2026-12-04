@@ -1,24 +1,24 @@
 [
   {
-    "url": "https://ghoapi.azureedge.net/api/NCD_BMI_30A?$filter=TimeDim ge 1990 and TimeDim le 2024&$select=IndicatorCode,SpatialDimType,SpatialDim,ParentLocationCode,TimeDim,Dim1,NumericValue,Low,High,Date",
+    "url": "https://ghoapi.azureedge.net/api/NCD_BMI_30A?$filter=TimeDim ge 1990 and TimeDim le 2024&$select=IndicatorCode,SpatialDimType,SpatialDim,ParentLocationCode,TimeDim,Dim1,NumericValue,Low,High,Comments,Date",
     "file": "NCD_BMI_30A.json.gz",
     "retrieved": "2026-12-04",
-    "bytes": 562238,
-    "sha256": "b7e17a9a6bf47d8eaca19fbd5d0d87fa34ec4147bff59aa071fbb215df085029"
+    "bytes": 567225,
+    "sha256": "82544cf32db87706dc46a4c7c569dad503851965aba981ce02ac5b76ae46a836"
   },
   {
-    "url": "https://ghoapi.azureedge.net/api/M_Est_tob_curr_std?$filter=TimeDim ge 1990 and TimeDim le 2024&$select=IndicatorCode,SpatialDimType,SpatialDim,ParentLocationCode,TimeDim,Dim1,NumericValue,Low,High,Date",
+    "url": "https://ghoapi.azureedge.net/api/M_Est_tob_curr_std?$filter=TimeDim ge 1990 and TimeDim le 2024&$select=IndicatorCode,SpatialDimType,SpatialDim,ParentLocationCode,TimeDim,Dim1,NumericValue,Low,High,Comments,Date",
     "file": "M_Est_tob_curr_std.json.gz",
     "retrieved": "2026-12-04",
-    "bytes": 64346,
-    "sha256": "1366b62f42e9521e038e52e4138c238f9671310282761761c2d93cbd2c70af44"
+    "bytes": 75169,
+    "sha256": "caba46bad592fe2c640391a5833bc26f1079f706de3fac01c2bd4de1540ad8ec"
   },
   {
-    "url": "https://ghoapi.azureedge.net/api/SA_0000001688?$filter=TimeDim ge 1990 and TimeDim le 2024&$select=IndicatorCode,SpatialDimType,SpatialDim,ParentLocationCode,TimeDim,Dim1,NumericValue,Low,High,Date",
+    "url": "https://ghoapi.azureedge.net/api/SA_0000001688?$filter=TimeDim ge 1990 and TimeDim le 2024&$select=IndicatorCode,SpatialDimType,SpatialDim,ParentLocationCode,TimeDim,Dim1,NumericValue,Low,High,Comments,Date",
     "file": "SA_0000001688.json.gz",
     "retrieved": "2026-12-04",
-    "bytes": 170466,
-    "sha256": "28340ceb013c252a55d42d2da23d5da7132a10c42e3aa817fec31e4a5f587944"
+    "bytes": 172014,
+    "sha256": "f2182fce2506a6f3933a1bcb54c0630a6fb37c810efae4b820216de80a647bcb"
   },
   {
     "url": "https://ghoapi.azureedge.net/api/DIMENSION/COUNTRY/DimensionValues",
