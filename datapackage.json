@@ -105,7 +105,7 @@
           {
             "name": "tobacco_pct_both",
             "type": "number",
-            "description": "Adults using any tobacco product (smoked or smokeless) currently, both sexes, age-standardised, % (WHO GHO M_Est_tob_curr_std). WHO estimate, published for 167 countries and for only some years (2000, 2005, 2007, 2010, 2015, 2020, 2022-2024). For 63 countries WHO substitutes smoking prevalence for missing tobacco use; see tobacco_measure.",
+            "description": "Adults using any tobacco product (smoked or smokeless) currently, both sexes, age-standardised, % (WHO GHO M_Est_tob_curr_std). WHO estimate, published for 167 countries and for only some years (2000, 2005, 2007, 2010, 2015, 2020, 2022-2024). In the country file, 63 countries have WHO smoking prevalence in place of missing tobacco use (see tobacco_measure there).",
             "constraints": {
               "minimum": 0,
               "maximum": 100
@@ -230,7 +230,7 @@
           {
             "name": "tobacco_pct_both",
             "type": "number",
-            "description": "Adults using any tobacco product (smoked or smokeless) currently, both sexes, age-standardised, % (WHO GHO M_Est_tob_curr_std). WHO estimate, published for 167 countries and for only some years (2000, 2005, 2007, 2010, 2015, 2020, 2022-2024). For 63 countries WHO substitutes smoking prevalence for missing tobacco use; see tobacco_measure.",
+            "description": "Adults using any tobacco product (smoked or smokeless) currently, both sexes, age-standardised, % (WHO GHO M_Est_tob_curr_std). WHO estimate, published for 167 countries and for only some years (2000, 2005, 2007, 2010, 2015, 2020, 2022-2024). In the country file, 63 countries have WHO smoking prevalence in place of missing tobacco use (see tobacco_measure there).",
             "constraints": {
               "minimum": 0,
               "maximum": 100

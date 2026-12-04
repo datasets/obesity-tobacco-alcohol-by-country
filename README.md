@@ -21,7 +21,7 @@ Definitions (WHO): obesity is the share of adults 18 and over with a body mass i
 - **For 63 of the 167 countries with tobacco data, the tobacco figure is smoking, not tobacco use.** WHO's comment on these values reads "Tobacco use estimates are not available. Tobacco smoking estimates are substituted for missing tobacco use estimates." `tobacco_measure` marks them. The world and region rows are WHO's own.
 - **Most recent tobacco values are projections.** In 2024, 162 of the 167 values carry WHO's note that the country's latest national survey was earlier and the value "is a projection" (`tobacco_projected`). Tobacco is also published only for some years and is missing for 46 countries, so read 2022-2024 as the trend continued, not as new surveys.
 - **Names are WHO's** (Naoero is Nauru; the United States of America).
-- **Years after 2024 are left out.** The API also has tobacco values for 2025 and 2030.
+- **The series stop at 2024.** Later years are not included.
 - **Not a measure of weight-loss drug use.** The data show how many adults are above BMI 30, not who is treated for it.
 
 ## Source and licence
@@ -34,4 +34,4 @@ Please cite: WHO, Global Health Observatory: obesity among adults (NCD_BMI_30A),
 
 ## Upkeep
 
-This dataset is updated annually; WHO revises these series about once a year. A GitHub Actions job fetches the GHO data on the 12th of each month. If it changed, the rebuilt data goes to a review branch with an issue, not straight to the main branch, so the dated figures above can be updated and checked first. The job fails, and publishes nothing, if the download is broken, truncated or changes shape. The view titles and descriptions in `datapackage.json` are hand-written, so update them on each refresh.
+This dataset is updated annually; WHO updates these series periodically (the check is monthly, the expected change about annual). A GitHub Actions job fetches the GHO data on the 12th of each month. If it changed, the rebuilt data goes to a review branch with an issue, not straight to the main branch, so the dated figures above can be updated and checked first. The job fails, and publishes nothing, if the download is broken, truncated or changes shape. The view titles and descriptions in `datapackage.json` are hand-written, so update them on each refresh.

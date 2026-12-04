@@ -9,7 +9,7 @@ All from WHO's own Global Health Observatory (GHO) OData API, https://ghoapi.azu
 | File here | Source | Notes |
 |---|---|---|
 | `NCD_BMI_30A.json.gz` | /api/NCD_BMI_30A | Obesity among adults, BMI >= 30 kg/m2 (age-standardized estimate) (%). By sex (SEX_BTSX, SEX_MLE, SEX_FMLE), age group 18+. 20,895 country rows (22,050 rows with WHO regions, income groups and global) |
-| `M_Est_tob_curr_std.json.gz` | /api/M_Est_tob_curr_std | Estimate of current tobacco use prevalence (%) (age-standardized). By sex. Years 2000, 2005, 2007, 2010, 2015, 2020, 2022-2024 in the window; WHO also has 2025 and 2030, cut by the request. 4,509 country rows (4,698 with aggregates); WHO's `Comments` on each country value say whether tobacco smoking was substituted for missing tobacco use (63 countries) and whether the value is a projection from an older survey |
+| `M_Est_tob_curr_std.json.gz` | /api/M_Est_tob_curr_std | Estimate of current tobacco use prevalence (%) (age-standardized). By sex. Years 2000, 2005, 2007, 2010, 2015, 2020, 2022-2024 in the window; The request is cut at 2024. 4,509 country rows (4,698 with aggregates); WHO's `Comments` on each country value say whether tobacco smoking was substituted for missing tobacco use (63 countries) and whether the value is a projection from an older survey |
 | `SA_0000001688.json.gz` | /api/SA_0000001688 | Alcohol, total (recorded + unrecorded) per capita (15+) consumption in litres of pure alcohol (SDG 3.5.2), three-year average. Both sexes only |
 | `dimension-COUNTRY.json.gz`, `dimension-REGION.json.gz`, `dimension-WORLDBANKINCOMEGROUP.json.gz` | /api/DIMENSION/<name>/DimensionValues | Names and WHO region of each code |
 | `indicators.json.gz` | /api/Indicator (filtered to the three codes) | Indicator names |
@@ -22,7 +22,7 @@ All from WHO's own Global Health Observatory (GHO) OData API, https://ghoapi.azu
 
 - **Indicators.** Obesity `NCD_BMI_30A` (age-standardised, by sex); tobacco use `M_Est_tob_curr_std` (current use of any tobacco, age-standardised, by sex; chosen over smoking-only `M_Est_smk_curr_std` to match the brief's "tobacco use"); alcohol `SA_0000001688` (the current SDG 3.5.2 series: the older `SA_0000001400` and `SA_0000001688_ARCHIVED` series are archived by WHO).
 - **Left out.** Physicians per 10,000 (`HWF_0001`) and the UHC service coverage index (`UHC_INDEX_REPORTED`) were fetched in a trial and dropped: they measure health systems, not risk factors, and physicians are patchy (141 countries in 2017, 72 in 2024).
-- **Years.** 1990 to 2024. Tobacco values for 2025 and 2030 exist in the API and are not published here, so every indicator ends in 2024.
+- **Years.** 1990 to 2024. Every request is cut at 2024, so every indicator ends in 2024 (tobacco years in the window: 2000, 2005, 2007, 2010, 2015, 2020, 2022-2024).
 - **Values.** WHO's `NumericValue`, unchanged: not rounded, filled, smoothed or computed. Uncertainty bounds (`Low`, `High`) and WHO's `Comments` are in the archive. Two columns are derived from WHO's comment on each tobacco value, not computed from numbers: `tobacco_measure` ("tobacco use", or "smoking (substituted by WHO)" when the comment says smoking estimates are substituted) and `tobacco_projected` (true when the comment says "This is a projection"); the build stops if the three sex rows of a country-year disagree.
 - **Name.** `obesity-tobacco-alcohol-by-country`, from the three measures a reader would search for, instead of `who-risk-factors`, which names the publisher and a vague category.
 

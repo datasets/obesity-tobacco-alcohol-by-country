@@ -19,7 +19,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ARCHIVE = join(ROOT, "archive");
 const UA = "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)";
 const API = "https://ghoapi.azureedge.net/api";
-const LAST_YEAR = 2024; // later years in the tobacco series (2025, 2030) are WHO projections
+const LAST_YEAR = 2024; // the common last year of the three series
 const SELECT = "IndicatorCode,SpatialDimType,SpatialDim,ParentLocationCode,TimeDim,Dim1,NumericValue,Low,High,Comments,Date";
 const q = (code) => `${API}/${code}?$filter=TimeDim ge 1990 and TimeDim le ${LAST_YEAR}&$select=${SELECT}`;
 
