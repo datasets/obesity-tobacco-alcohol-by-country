@@ -1,8 +1,7 @@
 # Re-fetches WHO's obesity, tobacco and alcohol series from the Global Health
 # Observatory OData API and rebuilds data/*.csv. WHO updates these about once a
-# year; this runs monthly (12th, UTC). When the data changed it pushes a review
-# branch and opens an issue instead of committing to main, because the README and
-# the views quote dated figures. The fetch fails loudly on any HTTP error or short
+# year; this runs monthly (12th, UTC). When the data changed it passes the data gate (datasets/datapressr) and is committed to main;
+# an issue flags the quoted figures for an agent to update. The fetch fails loudly on any HTTP error or short
 # response, and the build fails, and nothing is pushed, if the shape changes, a
 # value is out of range or the latest year gets earlier.
 name: update
@@ -28,7 +27,8 @@ jobs:
         run: node scripts/fetch.mjs
       - name: Build CSVs
         run: node scripts/build.mjs
-      - name: If the data changed, push a review branch and open an issue
+      - uses: datasets/datapressr/.github/actions/data-gate@main
+      - name: Commit to main when the data changed; flag the quoted figures for an agent
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -36,12 +36,10 @@ jobs:
             echo "Data unchanged; nothing to do"
             exit 0
           fi
-          branch="refresh/$(date -u +%Y-%m-%d)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -c "$branch"
           git add data/ archive/
           git commit -m "Rebuild from new WHO GHO data"
-          git push origin "$branch"
+          git push origin HEAD:main
           git diff --stat HEAD~1 -- data/ > /tmp/stat.txt
-          gh issue create --title "New WHO GHO data on $branch" --body "The monthly refresh found changed WHO data and pushed it to \`$branch\`. Before merging: update README.md (intro, What stands out, Data counts, caveats), the datapackage.json description and view titles, descriptions and annotation labels, and the MIN_LAST and LAST_YEAR constants in scripts/build.mjs and scripts/fetch.mjs, and fact-check any changed headline number. Diff: $(cat /tmp/stat.txt)"
+          gh issue create --title "obesity-tobacco-alcohol-by-country data refreshed on $(date -u +%F): update the quoted figures" --body "The refresh found changed WHO data; the data gate passed and the data is on main. For an agent (no human review needed): update README.md (intro, What stands out, Data counts, caveats), the datapackage.json description and view titles, descriptions and annotation labels, and the MIN_LAST and LAST_YEAR constants in scripts/build.mjs and scripts/fetch.mjs, and fact-check any changed headline number. Diff: $(cat /tmp/stat.txt)"
