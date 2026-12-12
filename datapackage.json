@@ -1,7 +1,7 @@
 {
   "name": "obesity-tobacco-alcohol-by-country",
   "title": "Obesity, Tobacco and Alcohol by Country",
-  "description": "How common obesity, tobacco use and drinking are in every country. The world's adult obesity rate has gone from 7% in 1990 to 16% in 2024, while tobacco use fell from 33% in 2000 to 20%.",
+  "description": "One in six adults in the world is now obese, more than double the share in 1990, while tobacco use has fallen from a third of adults to a fifth since 2000. WHO estimates of obesity, tobacco use and drinking for about 200 countries, 1990 to 2024.",
   "status": "monitored",
   "keywords": [
     "obesity rate by country",
@@ -274,7 +274,7 @@
   "views": [
     {
       "name": "world-obesity",
-      "title": "Adult obesity in the world since 1990",
+      "title": "Adult obesity has more than doubled worldwide since 1990",
       "description": "Share of adults with a body mass index of 30 or more, age-standardised, for the whole world. It has risen from 6.7% in 1990 to 16.2% in 2024, more than doubling, and women (18.4%) are now obese more often than men (13.8%).",
       "resourceName": "risk-factors-aggregates",
       "specType": "plot",
@@ -410,7 +410,7 @@
     },
     {
       "name": "highest-obesity",
-      "title": "Countries with the highest adult obesity, 2024",
+      "title": "In eight Pacific islands, more than 60% of adults are obese",
       "description": "Countries and territories where at least 60% of adults are obese in 2024. All eight are Pacific islands, led by American Samoa (76%), Tonga (74%), the Cook Islands (72%) and Nauru (71%). Across 199 countries, 66 are now above 30%, up from 13 in 1990.",
       "resourceName": "risk-factors-by-country",
       "specType": "plot",
@@ -451,7 +451,7 @@
     },
     {
       "name": "world-tobacco",
-      "title": "Tobacco use in the world since 2000",
+      "title": "Tobacco use has fallen from a third of adults to a fifth since 2000",
       "description": "Share of adults who use any tobacco product, age-standardised, for the whole world. Use has fallen from about 33% in 2000 to about 20% in 2024. Men use tobacco nearly five times as often as women: about 33% against 7% in 2024.",
       "resourceName": "risk-factors-aggregates",
       "specType": "plot",
