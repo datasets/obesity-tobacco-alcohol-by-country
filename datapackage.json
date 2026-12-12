@@ -410,7 +410,7 @@
     },
     {
       "name": "highest-obesity",
-      "title": "In eight Pacific islands, more than 60% of adults are obese",
+      "title": "In eight Pacific islands, at least 60% of adults are obese",
       "description": "Countries and territories where at least 60% of adults are obese in 2024. All eight are Pacific islands, led by American Samoa (76%), Tonga (74%), the Cook Islands (72%) and Nauru (71%). Across 199 countries, 66 are now above 30%, up from 13 in 1990.",
       "resourceName": "risk-factors-by-country",
       "specType": "plot",
